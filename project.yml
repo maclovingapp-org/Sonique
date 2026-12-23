@@ -1,0 +1,155 @@
+name: Sonique
+
+options:
+  bundleIdPrefix: com.macloving
+  deploymentTarget:
+    macOS: "26.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+  groupSortPosition: top
+
+configFiles:
+  Debug: Config/Version.xcconfig
+  Release: Config/Version.xcconfig
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    MACOSX_DEPLOYMENT_TARGET: "26.0"
+    # Apple silicon only. Sparkle and the Swift back-deployment libraries still ship Universal, so the
+    # scheme's build post-action thins them (script/thin-frameworks.sh).
+    ARCHS: arm64
+    # Signed by Xcode (automatic signing) with the Apple Development certificate of your team.
+    CODE_SIGN_STYLE: Automatic
+    CODE_SIGN_IDENTITY: "Apple Development"
+    DEVELOPMENT_TEAM: ""
+    ENABLE_HARDENED_RUNTIME: YES
+    DEAD_CODE_STRIPPING: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+    ENABLE_STRICT_OBJC_MSGSEND: YES
+    CLANG_ENABLE_OBJC_WEAK: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+  configs:
+    Debug:
+      ONLY_ACTIVE_ARCH: YES
+      SWIFT_OPTIMIZATION_LEVEL: "-Onone"
+    Release:
+      ONLY_ACTIVE_ARCH: NO
+      SWIFT_COMPILATION_MODE: wholemodule
+      SWIFT_OPTIMIZATION_LEVEL: "-O"
+      SWIFT_TREAT_WARNINGS_AS_ERRORS: YES
+      GCC_TREAT_WARNINGS_AS_ERRORS: YES
+
+packages:
+  SoniqueDSP:
+    path: Packages/SoniqueDSP
+  SoniqueCore:
+    path: Packages/SoniqueCore
+  SoniqueIO:
+    path: Packages/SoniqueIO
+  SoniqueAudio:
+    path: Packages/SoniqueAudio
+  SoniqueRender:
+    path: Packages/SoniqueRender
+  SoniquePlugins:
+    path: Packages/SoniquePlugins
+  SoniqueScripting:
+    path: Packages/SoniqueScripting
+  SoniqueUI:
+    path: Packages/SoniqueUI
+  MaclovingKit:
+    url: https://github.com/maclovingapp-org/macloving-kit
+    from: 1.0.0
+
+targets:
+  Sonique:
+    type: application
+    platform: macOS
+    sources:
+      - path: App/Sources
+      - path: App/Resources
+        excludes:
+          - "Info.plist"
+          - "AppIcon.icon"
+          - "Sonique.entitlements"
+      - path: App/Resources/AppIcon.icon
+        type: file
+        buildPhase: resources
+      # Help › Release Notes reads the changelog from the bundle.
+      - path: CHANGELOG.md
+        type: file
+        buildPhase: resources
+    dependencies:
+      - package: SoniqueUI
+      - package: MaclovingKit
+        product: MaclovingKit
+      - package: MaclovingKit
+        product: MaclovingOnboarding
+    settings:
+      base:
+        PRODUCT_NAME: Sonique
+        PRODUCT_BUNDLE_IDENTIFIER: com.macloving.sonique
+        INFOPLIST_FILE: App/Resources/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_ENTITLEMENTS: App/Resources/Sonique.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks"
+        COMBINE_HIDPI_IMAGES: YES
+
+  SoniqueAppTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: AppTests
+    dependencies:
+      - target: Sonique
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.macloving.sonique.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Sonique.app/Contents/MacOS/Sonique"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+
+  SoniqueUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources:
+      - path: UITests
+    dependencies:
+      - target: Sonique
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.macloving.sonique.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Sonique
+
+schemes:
+  Sonique:
+    build:
+      targets:
+        Sonique: all
+        SoniqueAppTests: [test]
+      # Runs after Xcode has embedded and signed everything (builds and archives).
+      postActions:
+        - name: Thin embedded frameworks to arm64
+          script: '"$SRCROOT/script/thin-frameworks.sh"'
+          settingsTarget: Sonique
+    # Headless only: SoniqueUITests (XCUITest) drives the real GUI, so it is left out of the test action.
+    # Run it only with the owner's OK, through the SoniqueOnScreen scheme.
+    test:
+      targets:
+        - SoniqueAppTests
+    archive:
+      config: Release
+  # On-screen GUI tests (XCUITest). Drives the real interface, so run only with the owner's OK:
+  # xcodebuild test -project Sonique.xcodeproj -scheme SoniqueOnScreen -destination 'platform=macOS,arch=arm64'
+  SoniqueOnScreen:
+    build:
+      targets:
+        Sonique: all
+        SoniqueUITests: [test]
+    test:
+      targets:
+        - SoniqueUITests

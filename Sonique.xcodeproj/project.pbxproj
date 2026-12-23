@@ -1,0 +1,700 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		04ACCD56A9AC446B891971F4 /* InfoPlistTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C07B7D030555C4751595917 /* InfoPlistTests.swift */; };
+		0D71EAACBE4D6CCC5815D13E /* CHANGELOG.md in Resources */ = {isa = PBXBuildFile; fileRef = 4DB119EA2A39A7BC82B2540D /* CHANGELOG.md */; };
+		0DD285A7871D784FBA2084DB /* MaclovingOnboarding in Frameworks */ = {isa = PBXBuildFile; productRef = DC713EC28263C9B4CB817C39 /* MaclovingOnboarding */; };
+		17AA98EBDF0913551F083416 /* LaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08A12E93B92505D01D6A3602 /* LaunchTests.swift */; };
+		19D75288B7EC0BA0B335650B /* SoniqueDocumentController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70854A3511F0ED180CE9747F /* SoniqueDocumentController.swift */; };
+		2E626D4583F495A46B7F0F45 /* SoniqueUI in Frameworks */ = {isa = PBXBuildFile; productRef = C69B456973D6C701FD7DE4E0 /* SoniqueUI */; };
+		50862CBC6539BA58F1B6C652 /* SoniqueDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C5D55CCF3FA5C2CEB3EB95D /* SoniqueDocument.swift */; };
+		5902288C9DE17DD00AC822DF /* SoniqueOnboarding.swift in Sources */ = {isa = PBXBuildFile; fileRef = D62C30397DA800DFA872FCA5 /* SoniqueOnboarding.swift */; };
+		773DF0E289FFBFEFCE3FF797 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = DE46BC31E3A4C01F92FD96C3 /* AppIcon.icon */; };
+		7AB75BCF923937A9D7CB67E6 /* NoirOnScreenTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96E6F8B700B4C0A149F89D7A /* NoirOnScreenTests.swift */; };
+		9F7D2357A2D6A0B355C99DF1 /* NoirMenuCrawlTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 624D861C20639FCACB697330 /* NoirMenuCrawlTests.swift */; };
+		B8D0D094A8D300231D40A937 /* NoirStressTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5B0AE3B055496B0E6224485 /* NoirStressTests.swift */; };
+		E10312277E6583BB5D5F2A9A /* OnboardingAndScreenshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4732DBBF06C5810346BA5636 /* OnboardingAndScreenshotTests.swift */; };
+		E395AA3F5804BD8195F86BB8 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B04C092D27872C3157138DE /* AppDelegate.swift */; };
+		FB062C7C37ED24EDD164563D /* MaclovingKit in Frameworks */ = {isa = PBXBuildFile; productRef = B3A12C7D14403487F23DE760 /* MaclovingKit */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		11527813AF4B47C6F6FAB5DF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 81D291BD5A6C158848D71941 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FF8421216631ABA7C864DD71;
+			remoteInfo = Sonique;
+		};
+		6EA44E5CFA28860F57BD554B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 81D291BD5A6C158848D71941 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FF8421216631ABA7C864DD71;
+			remoteInfo = Sonique;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		08A12E93B92505D01D6A3602 /* LaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchTests.swift; sourceTree = "<group>"; };
+		14DD955C850A7C3E40CF748F /* SoniqueRender */ = {isa = PBXFileReference; lastKnownFileType = folder; name = SoniqueRender; path = Packages/SoniqueRender; sourceTree = SOURCE_ROOT; };
+		3B04C092D27872C3157138DE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		4199FDE731F515C8EBA505D1 /* SoniqueScripting */ = {isa = PBXFileReference; lastKnownFileType = folder; name = SoniqueScripting; path = Packages/SoniqueScripting; sourceTree = SOURCE_ROOT; };
+		432E433F1AF137852E851165 /* SoniqueAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SoniqueAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		4732DBBF06C5810346BA5636 /* OnboardingAndScreenshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingAndScreenshotTests.swift; sourceTree = "<group>"; };
+		4887D105B0AEE0459E066F10 /* Version.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Version.xcconfig; sourceTree = "<group>"; };
+		4DB119EA2A39A7BC82B2540D /* CHANGELOG.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = CHANGELOG.md; sourceTree = "<group>"; };
+		5C07B7D030555C4751595917 /* InfoPlistTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfoPlistTests.swift; sourceTree = "<group>"; };
+		624D861C20639FCACB697330 /* NoirMenuCrawlTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoirMenuCrawlTests.swift; sourceTree = "<group>"; };
+		6C5D55CCF3FA5C2CEB3EB95D /* SoniqueDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoniqueDocument.swift; sourceTree = "<group>"; };
+		70854A3511F0ED180CE9747F /* SoniqueDocumentController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoniqueDocumentController.swift; sourceTree = "<group>"; };
+		7E63692A7115076EC38C62E2 /* SoniqueUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SoniqueUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		8A1D35BA398BBF57BB11FB7C /* SoniqueIO */ = {isa = PBXFileReference; lastKnownFileType = folder; name = SoniqueIO; path = Packages/SoniqueIO; sourceTree = SOURCE_ROOT; };
+		96E6F8B700B4C0A149F89D7A /* NoirOnScreenTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoirOnScreenTests.swift; sourceTree = "<group>"; };
+		A5B0AE3B055496B0E6224485 /* NoirStressTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoirStressTests.swift; sourceTree = "<group>"; };
+		A7EB80361778FB649F9E5DBC /* SoniqueCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = SoniqueCore; path = Packages/SoniqueCore; sourceTree = SOURCE_ROOT; };
+		C5C58B2D077F5EC9D1631C04 /* Sonique.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Sonique.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D3B5FA7FD6C0F0179C894272 /* SoniqueDSP */ = {isa = PBXFileReference; lastKnownFileType = folder; name = SoniqueDSP; path = Packages/SoniqueDSP; sourceTree = SOURCE_ROOT; };
+		D62C30397DA800DFA872FCA5 /* SoniqueOnboarding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoniqueOnboarding.swift; sourceTree = "<group>"; };
+		DE46BC31E3A4C01F92FD96C3 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+		E16E7799990E4169FFF02488 /* SoniqueAudio */ = {isa = PBXFileReference; lastKnownFileType = folder; name = SoniqueAudio; path = Packages/SoniqueAudio; sourceTree = SOURCE_ROOT; };
+		E80AEF25D7ECA0ABCC756CD0 /* SoniquePlugins */ = {isa = PBXFileReference; lastKnownFileType = folder; name = SoniquePlugins; path = Packages/SoniquePlugins; sourceTree = SOURCE_ROOT; };
+		FAB34C2F1885E2D5860F80AE /* SoniqueUI */ = {isa = PBXFileReference; lastKnownFileType = folder; name = SoniqueUI; path = Packages/SoniqueUI; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		522B032DA0C2549E8B7C3CA6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2E626D4583F495A46B7F0F45 /* SoniqueUI in Frameworks */,
+				FB062C7C37ED24EDD164563D /* MaclovingKit in Frameworks */,
+				0DD285A7871D784FBA2084DB /* MaclovingOnboarding in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		199E64F172D6121DD6E69689 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C5C58B2D077F5EC9D1631C04 /* Sonique.app */,
+				432E433F1AF137852E851165 /* SoniqueAppTests.xctest */,
+				7E63692A7115076EC38C62E2 /* SoniqueUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		24C7E8DF2E604B3E37A1A787 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				E16E7799990E4169FFF02488 /* SoniqueAudio */,
+				A7EB80361778FB649F9E5DBC /* SoniqueCore */,
+				D3B5FA7FD6C0F0179C894272 /* SoniqueDSP */,
+				8A1D35BA398BBF57BB11FB7C /* SoniqueIO */,
+				E80AEF25D7ECA0ABCC756CD0 /* SoniquePlugins */,
+				14DD955C850A7C3E40CF748F /* SoniqueRender */,
+				4199FDE731F515C8EBA505D1 /* SoniqueScripting */,
+				FAB34C2F1885E2D5860F80AE /* SoniqueUI */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+		3611EE1E57998DEA9792EAB1 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				4887D105B0AEE0459E066F10 /* Version.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		5355F98EC503820F425E4179 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				DE46BC31E3A4C01F92FD96C3 /* AppIcon.icon */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		94ABADFA655356720D192BDD /* App */ = {
+			isa = PBXGroup;
+			children = (
+				5355F98EC503820F425E4179 /* Resources */,
+				EFE40A9C5018FC46672C0345 /* Sources */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		96162804FC2CDEF5ADD52C89 /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				08A12E93B92505D01D6A3602 /* LaunchTests.swift */,
+				624D861C20639FCACB697330 /* NoirMenuCrawlTests.swift */,
+				96E6F8B700B4C0A149F89D7A /* NoirOnScreenTests.swift */,
+				A5B0AE3B055496B0E6224485 /* NoirStressTests.swift */,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+		B62E97F07A1E8B6E1AB04BA0 /* AppTests */ = {
+			isa = PBXGroup;
+			children = (
+				5C07B7D030555C4751595917 /* InfoPlistTests.swift */,
+				4732DBBF06C5810346BA5636 /* OnboardingAndScreenshotTests.swift */,
+			);
+			path = AppTests;
+			sourceTree = "<group>";
+		};
+		E553684D507E435BE1AE8659 = {
+			isa = PBXGroup;
+			children = (
+				94ABADFA655356720D192BDD /* App */,
+				B62E97F07A1E8B6E1AB04BA0 /* AppTests */,
+				3611EE1E57998DEA9792EAB1 /* Config */,
+				24C7E8DF2E604B3E37A1A787 /* Packages */,
+				96162804FC2CDEF5ADD52C89 /* UITests */,
+				4DB119EA2A39A7BC82B2540D /* CHANGELOG.md */,
+				199E64F172D6121DD6E69689 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		EFE40A9C5018FC46672C0345 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				3B04C092D27872C3157138DE /* AppDelegate.swift */,
+				6C5D55CCF3FA5C2CEB3EB95D /* SoniqueDocument.swift */,
+				70854A3511F0ED180CE9747F /* SoniqueDocumentController.swift */,
+				D62C30397DA800DFA872FCA5 /* SoniqueOnboarding.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0ECF847D1ED58312B21858DB /* SoniqueAppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1D8AB13131CD2F414F54AA71 /* Build configuration list for PBXNativeTarget "SoniqueAppTests" */;
+			buildPhases = (
+				1F0F5F83CD7CC991D3D8EBCA /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5B5401E597D3196D7369C68A /* PBXTargetDependency */,
+			);
+			name = SoniqueAppTests;
+			packageProductDependencies = (
+			);
+			productName = SoniqueAppTests;
+			productReference = 432E433F1AF137852E851165 /* SoniqueAppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		FE3A97824FBD7CD5C414E2FA /* SoniqueUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8B2E988655B674FDB241107B /* Build configuration list for PBXNativeTarget "SoniqueUITests" */;
+			buildPhases = (
+				EB698DA40F237C6D795DF280 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				64FE347773ADE50C4D44F160 /* PBXTargetDependency */,
+			);
+			name = SoniqueUITests;
+			packageProductDependencies = (
+			);
+			productName = SoniqueUITests;
+			productReference = 7E63692A7115076EC38C62E2 /* SoniqueUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		FF8421216631ABA7C864DD71 /* Sonique */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 09CDE232917F0456FC49EC88 /* Build configuration list for PBXNativeTarget "Sonique" */;
+			buildPhases = (
+				BE31B9FDC9C1F4D84944C7EC /* Sources */,
+				651BF469965CF7365DED7ADA /* Resources */,
+				522B032DA0C2549E8B7C3CA6 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Sonique;
+			packageProductDependencies = (
+				C69B456973D6C701FD7DE4E0 /* SoniqueUI */,
+				B3A12C7D14403487F23DE760 /* MaclovingKit */,
+				DC713EC28263C9B4CB817C39 /* MaclovingOnboarding */,
+			);
+			productName = Sonique;
+			productReference = C5C58B2D077F5EC9D1631C04 /* Sonique.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		81D291BD5A6C158848D71941 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					0ECF847D1ED58312B21858DB = {
+						ProvisioningStyle = Automatic;
+					};
+					FE3A97824FBD7CD5C414E2FA = {
+						ProvisioningStyle = Automatic;
+						TestTargetID = FF8421216631ABA7C864DD71;
+					};
+					FF8421216631ABA7C864DD71 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 573951A4CF88BC70CADBFCF4 /* Build configuration list for PBXProject "Sonique" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = E553684D507E435BE1AE8659;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				34E0BDC6F79C50D644068D15 /* XCRemoteSwiftPackageReference "MaclovingKit" */,
+				3DCB0C1D3C1151517B9545B2 /* XCLocalSwiftPackageReference "Packages/SoniqueAudio" */,
+				9EECA79EB7A7689F81E35CF6 /* XCLocalSwiftPackageReference "Packages/SoniqueCore" */,
+				649941370E1B3D32C517E793 /* XCLocalSwiftPackageReference "Packages/SoniqueDSP" */,
+				9CFFA6504AACCE7833BE2C96 /* XCLocalSwiftPackageReference "Packages/SoniqueIO" */,
+				9DF3B9740D745C9AE86AF32C /* XCLocalSwiftPackageReference "Packages/SoniquePlugins" */,
+				CA3C9C4C89D2F7CB817FF5F3 /* XCLocalSwiftPackageReference "Packages/SoniqueRender" */,
+				1F17D8389EEC2E5D4157B290 /* XCLocalSwiftPackageReference "Packages/SoniqueScripting" */,
+				3852D6DD96AFA3AD715EFAF8 /* XCLocalSwiftPackageReference "Packages/SoniqueUI" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 199E64F172D6121DD6E69689 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				FF8421216631ABA7C864DD71 /* Sonique */,
+				0ECF847D1ED58312B21858DB /* SoniqueAppTests */,
+				FE3A97824FBD7CD5C414E2FA /* SoniqueUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		651BF469965CF7365DED7ADA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				773DF0E289FFBFEFCE3FF797 /* AppIcon.icon in Resources */,
+				0D71EAACBE4D6CCC5815D13E /* CHANGELOG.md in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1F0F5F83CD7CC991D3D8EBCA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				04ACCD56A9AC446B891971F4 /* InfoPlistTests.swift in Sources */,
+				E10312277E6583BB5D5F2A9A /* OnboardingAndScreenshotTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BE31B9FDC9C1F4D84944C7EC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E395AA3F5804BD8195F86BB8 /* AppDelegate.swift in Sources */,
+				50862CBC6539BA58F1B6C652 /* SoniqueDocument.swift in Sources */,
+				19D75288B7EC0BA0B335650B /* SoniqueDocumentController.swift in Sources */,
+				5902288C9DE17DD00AC822DF /* SoniqueOnboarding.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EB698DA40F237C6D795DF280 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				17AA98EBDF0913551F083416 /* LaunchTests.swift in Sources */,
+				9F7D2357A2D6A0B355C99DF1 /* NoirMenuCrawlTests.swift in Sources */,
+				7AB75BCF923937A9D7CB67E6 /* NoirOnScreenTests.swift in Sources */,
+				B8D0D094A8D300231D40A937 /* NoirStressTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		5B5401E597D3196D7369C68A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FF8421216631ABA7C864DD71 /* Sonique */;
+			targetProxy = 11527813AF4B47C6F6FAB5DF /* PBXContainerItemProxy */;
+		};
+		64FE347773ADE50C4D44F160 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FF8421216631ABA7C864DD71 /* Sonique */;
+			targetProxy = 6EA44E5CFA28860F57BD554B /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		4B56D8B2593A768AA8F53170 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.macloving.sonique.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Sonique.app/Contents/MacOS/Sonique";
+			};
+			name = Release;
+		};
+		4CAE25D257BC73EF9AA1BD8E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4887D105B0AEE0459E066F10 /* Version.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		503F10C8F3F49B98713D3AE9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.macloving.sonique.uitests;
+				SDKROOT = macosx;
+				TEST_TARGET_NAME = Sonique;
+			};
+			name = Release;
+		};
+		5660824DBD9F3F7478537E6B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.macloving.sonique.uitests;
+				SDKROOT = macosx;
+				TEST_TARGET_NAME = Sonique;
+			};
+			name = Debug;
+		};
+		72C1CA625AC152BBBF69ADBB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/Resources/Sonique.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.macloving.sonique;
+				PRODUCT_NAME = Sonique;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		7A92FA71281F97C656BFE553 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4887D105B0AEE0459E066F10 /* Version.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_TREAT_WARNINGS_AS_ERRORS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = NO;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		A3F17E723E77256A78F386B9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/Resources/Sonique.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.macloving.sonique;
+				PRODUCT_NAME = Sonique;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		F14FD472A0BB654904991668 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.macloving.sonique.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Sonique.app/Contents/MacOS/Sonique";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		09CDE232917F0456FC49EC88 /* Build configuration list for PBXNativeTarget "Sonique" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				72C1CA625AC152BBBF69ADBB /* Debug */,
+				A3F17E723E77256A78F386B9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		1D8AB13131CD2F414F54AA71 /* Build configuration list for PBXNativeTarget "SoniqueAppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F14FD472A0BB654904991668 /* Debug */,
+				4B56D8B2593A768AA8F53170 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		573951A4CF88BC70CADBFCF4 /* Build configuration list for PBXProject "Sonique" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4CAE25D257BC73EF9AA1BD8E /* Debug */,
+				7A92FA71281F97C656BFE553 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8B2E988655B674FDB241107B /* Build configuration list for PBXNativeTarget "SoniqueUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5660824DBD9F3F7478537E6B /* Debug */,
+				503F10C8F3F49B98713D3AE9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		1F17D8389EEC2E5D4157B290 /* XCLocalSwiftPackageReference "Packages/SoniqueScripting" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/SoniqueScripting;
+		};
+		3852D6DD96AFA3AD715EFAF8 /* XCLocalSwiftPackageReference "Packages/SoniqueUI" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/SoniqueUI;
+		};
+		3DCB0C1D3C1151517B9545B2 /* XCLocalSwiftPackageReference "Packages/SoniqueAudio" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/SoniqueAudio;
+		};
+		649941370E1B3D32C517E793 /* XCLocalSwiftPackageReference "Packages/SoniqueDSP" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/SoniqueDSP;
+		};
+		9CFFA6504AACCE7833BE2C96 /* XCLocalSwiftPackageReference "Packages/SoniqueIO" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/SoniqueIO;
+		};
+		9DF3B9740D745C9AE86AF32C /* XCLocalSwiftPackageReference "Packages/SoniquePlugins" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/SoniquePlugins;
+		};
+		9EECA79EB7A7689F81E35CF6 /* XCLocalSwiftPackageReference "Packages/SoniqueCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/SoniqueCore;
+		};
+		CA3C9C4C89D2F7CB817FF5F3 /* XCLocalSwiftPackageReference "Packages/SoniqueRender" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/SoniqueRender;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		34E0BDC6F79C50D644068D15 /* XCRemoteSwiftPackageReference "MaclovingKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/maclovingapp-org/macloving-kit";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		B3A12C7D14403487F23DE760 /* MaclovingKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 34E0BDC6F79C50D644068D15 /* XCRemoteSwiftPackageReference "MaclovingKit" */;
+			productName = MaclovingKit;
+		};
+		C69B456973D6C701FD7DE4E0 /* SoniqueUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SoniqueUI;
+		};
+		DC713EC28263C9B4CB817C39 /* MaclovingOnboarding */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 34E0BDC6F79C50D644068D15 /* XCRemoteSwiftPackageReference "MaclovingKit" */;
+			productName = MaclovingOnboarding;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 81D291BD5A6C158848D71941 /* Project object */;
+}

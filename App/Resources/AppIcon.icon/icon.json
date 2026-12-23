@@ -1,0 +1,66 @@
+{
+  "fill-specializations" : [
+    {
+      "value" : {
+        "linear-gradient" : [
+          "extended-srgb:0.85500,0.91400,0.94100,1.00000",
+          "extended-srgb:0.70000,0.77000,0.82000,1.00000"
+        ]
+      }
+    },
+    {
+      "appearance" : "dark",
+      "value" : {
+        "linear-gradient" : [
+          "extended-srgb:0.27000,0.29000,0.31000,1.00000",
+          "extended-srgb:0.14000,0.14500,0.15000,1.00000"
+        ]
+      }
+    }
+  ],
+  "groups" : [
+    {
+      "layers" : [
+        { "glass" : false, "image-name" : "playhead.png", "name" : "playhead" },
+        {
+          "glass" : false,
+          "image-name-specializations" : [
+            { "value" : "waveform.png" },
+            { "appearance" : "tinted", "value" : "waveform-plain.png" }
+          ],
+          "name" : "waveform"
+        },
+        {
+          "glass" : false,
+          "image-name-specializations" : [
+            { "value" : "screen.png" },
+            { "appearance" : "dark", "value" : "screen-dark.png" }
+          ],
+          "name" : "screen"
+        }
+      ],
+      "shadow" : { "kind" : "none", "opacity" : 0 },
+      "specular" : false,
+      "translucency" : { "enabled" : false, "value" : 0 }
+    },
+    {
+      "layers" : [
+        { "glass" : false, "image-name" : "record.png", "name" : "record" },
+        {
+          "glass" : false,
+          "image-name-specializations" : [
+            { "value" : "keys.png" },
+            { "appearance" : "dark", "value" : "keys-dark.png" }
+          ],
+          "name" : "keys"
+        }
+      ],
+      "shadow" : { "kind" : "none", "opacity" : 0 },
+      "specular" : false,
+      "translucency" : { "enabled" : false, "value" : 0 }
+    }
+  ],
+  "supported-platforms" : {
+    "squares" : [ "macOS" ]
+  }
+}

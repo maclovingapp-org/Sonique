@@ -1,0 +1,13 @@
+.build/
+.swiftpm/
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+.DS_Store
+Releases/*.zip
+Releases/*.app
+Releases/archive/
+Vendor/downloads/
+.claude/
+graphify-out/
