@@ -120,10 +120,10 @@ Pick the **Sonique** scheme, choose your own team under Signing & Capabilities, 
 
 ## More free Mac apps from Macloving
 
-- [Keyclack](https://macloving.app/apps/keyclack): Hear the sound of a mechanical keyboard as you type, on the keyboard you already have.
-- [Melo](https://macloving.app/apps/melo): A fast, compact native macOS music player that plays virtually every audio format out of the box.
+- [Keyclack](https://github.com/maclovingapp-org/Keyclack): Hear the sound of a mechanical keyboard as you type, on the keyboard you already have.
+- [Melo](https://github.com/maclovingapp-org/Melo): A fast, compact native macOS music player that plays virtually every audio format out of the box.
 - [MIDI Maker AI](https://macloving.app/apps/midimaker): Turn a recording into MIDI you can edit.
-- [MIDI Studio](https://macloving.app/apps/midistudio): Write, edit and export MIDI songs.
+- [MIDI Studio](https://github.com/maclovingapp-org/MIDIStudio): Write, edit and export MIDI songs.
 
 See [all apps](https://macloving.app/apps).
 
