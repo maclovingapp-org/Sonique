@@ -114,6 +114,11 @@ public final class BlockSummary: @unchecked Sendable {
         return BlockSummary(fine: level(fineStride), coarse: level(coarseStride))
     }
 
+    /// Whether this summary covers a block of `sampleCount` samples (a stale or cut-off summary does not).
+    func matches(sampleCount n: Int) -> Bool {
+        n >= 0 && fine.count == (n + Self.fineStride - 1) / Self.fineStride && coarse.count == (n + Self.coarseStride - 1) / Self.coarseStride
+    }
+
     private static let magic: UInt32 = 0x5351_534D // "SQSM"
 
     func encoded() -> Data {

@@ -9,6 +9,7 @@ final class RecordingSession {
     var autoStop: Task<Void, Never>?
     var activity: (any NSObjectProtocol)?
     private var reportedDropouts = 0
+    private var reportedFailure = false
 
     init(writer: RecordingWriter, options: RecordingOptions) {
         self.writer = writer
@@ -16,6 +17,7 @@ final class RecordingSession {
     }
 
     func poll(engine: AudioEngine) {
+        reportFailure(engine: engine)
         let d = writer.dropoutRanges()
         guard d.count > reportedDropouts else { return }
         for r in d[reportedDropouts...] {
@@ -24,6 +26,15 @@ final class RecordingSession {
             engine.emit(.notice(n))
         }
         reportedDropouts = d.count
+    }
+
+    /// Tells the person once, as soon as it happens, that the take isn't reaching the disk.
+    func reportFailure(engine: AudioEngine) {
+        guard !reportedFailure, let message = writer.writeError else { return }
+        reportedFailure = true
+        let n = EngineNotice.recordingWriteFailed(message)
+        engine.notice = n
+        engine.emit(.notice(n))
     }
 }
 
@@ -127,6 +138,7 @@ extension AudioEngine {
         core.recording.store(false)
         if let input { waitForInputCallbacks(input.core) }
         let result = s.writer.finish()
+        s.reportFailure(engine: self)
         core.commands.push(EngineCommand(.stop))
         countdown = nil
         if let a = s.activity { ProcessInfo.processInfo.endActivity(a) }

@@ -71,7 +71,9 @@ public enum LabelFile {
     /// Locale-independent number parsing ("1.5" or "1,5").
     static func number(_ s: String) -> Double? {
         let t = s.trimmingCharacters(in: .whitespaces)
-        return Double(t) ?? Double(t.replacingOccurrences(of: ",", with: "."))
+        guard let v = Double(t) ?? Double(t.replacingOccurrences(of: ",", with: ".")) else { return nil }
+        // "nan", "inf" and absurd times parse as numbers, but a project holding one can't be saved or drawn.
+        return abs(v) <= 1e9 ? v : nil
     }
 
     /// Formats like Audacity: six decimals, tab-separated, spectral line when frequencies are set.

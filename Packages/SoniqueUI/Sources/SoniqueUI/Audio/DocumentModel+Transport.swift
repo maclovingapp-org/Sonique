@@ -54,6 +54,7 @@ extension DocumentModel {
             case let .outputDeviceLost(name, fallback): banner(Banner("“\(name)” was disconnected. Playing through \(fallback ?? "the default output").", style: .warning))
             case let .inputDeviceLost(name, fallback, rec): banner(Banner("“\(name)” was disconnected. \(rec ? "Recording continues" : "Input continues") on \(fallback ?? "the default input").", style: .warning))
             case let .recordingDropout(at): banner(Banner(String(format: "Audio dropped out at %.2f s. It is marked on the “Recording dropouts” track.", at), style: .warning))
+            case let .recordingWriteFailed(msg): banner(Banner("Sonique can't write the recording to disk. Stop, free up space, then check the end of the take.", style: .error, details: msg))
             case let .deviceError(msg): banner(Banner("The audio device stopped working. Check it in Audio Setup.", style: .error, details: msg))
             }
         case .transportChanged, .recordingStarted, .previewFinished, .devicesChanged:

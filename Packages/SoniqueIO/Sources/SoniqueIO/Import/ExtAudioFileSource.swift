@@ -104,6 +104,8 @@ enum ExtAudioFileSource {
         try caCheck(ExtAudioFileSetProperty(ref, kExtAudioFileProperty_ClientDataFormat, UInt32(MemoryLayout<AudioStreamBasicDescription>.size), &client),
                     "Setting the decode format")
         let sink = try makeSink(channels, fileFormat.mSampleRate, frameLength(ref))
+        // Files may declare thousands of channels: keep the decode buffers a fixed total size.
+        let chunkFrames = max(256, min(Self.chunkFrames, Self.chunkFrames * 8 / channels))
         let buffers = (0..<channels).map { _ in UnsafeMutablePointer<Float>.allocate(capacity: chunkFrames) }
         defer { buffers.forEach { $0.deallocate() } }
         let abl = AudioBufferList.allocate(maximumBuffers: channels)

@@ -122,6 +122,8 @@ public final class MixdownRenderer: @unchecked Sendable {
         }
         let snapshot = changed ? makeSnapshot(project: ready) : (preparedSnapshot ?? makeSnapshot())
         preparedSnapshot = nil
+        // Playback skips audio it can't read, but an export with a silent hole must fail instead.
+        if let id = snapshot.unreadableBlock { throw BlockStoreError.missingBlock(id) }
         let tail = options.includeEffectTails ? snapshot.effectTailFrames : 0
         let pipeline = RenderPipeline(sampleRate: sampleRate, maxFrames: TimelineMixer.defaultMaxFrames)
         let latency = snapshot.totalLatency

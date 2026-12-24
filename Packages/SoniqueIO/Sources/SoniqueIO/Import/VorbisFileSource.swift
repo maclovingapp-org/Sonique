@@ -80,6 +80,7 @@ final class VorbisFileSource {
     func decode(into sink: ImportSink) throws {
         let order = VorbisChannelOrder.vorbisToWAV(channels)
         var section: Int32 = 0
+        var checkedSection: Int32 = -1
         var pcm: UnsafeMutablePointer<UnsafeMutablePointer<Float>?>?
         while true {
             let n = ov_read_float(file, &pcm, 4096, &section)
@@ -89,6 +90,13 @@ final class VorbisFileSource {
                 throw SoniqueIOError.corrupt("Vorbis decode error \(n)")
             }
             guard let pcm else { continue }
+            if section != checkedSection {
+                // Chained streams may change format at a link; `pcm` then holds that link's channel count.
+                checkedSection = section
+                guard let link = ov_info(file, section), Int(link.pointee.channels) == channels else {
+                    throw SoniqueIOError.unsupportedFormat("an Ogg file whose channel count changes partway")
+                }
+            }
             var pointers: [UnsafePointer<Float>] = []
             for c in 0..<channels {
                 guard let p = pcm[order[c]] else { throw SoniqueIOError.corrupt("missing Vorbis channel") }

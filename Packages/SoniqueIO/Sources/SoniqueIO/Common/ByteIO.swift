@@ -64,10 +64,18 @@ struct ByteReader {
     var isAtEnd: Bool { offset >= data.count }
 
     mutating func seek(_ o: Int) { offset = o }
-    mutating func skip(_ n: Int) { offset += n }
+    /// Moves forward; a length that is negative or past the end sets `overrun`.
+    mutating func skip(_ n: Int) {
+        guard n >= 0, n <= remaining else {
+            overrun = true
+            offset = data.count
+            return
+        }
+        offset += n
+    }
 
     mutating func bytes(_ n: Int) -> Data {
-        guard n >= 0, offset + n <= data.count else {
+        guard n >= 0, n <= remaining else {
             overrun = true
             offset = data.count
             return Data()

@@ -15,6 +15,7 @@
 		2E626D4583F495A46B7F0F45 /* SoniqueUI in Frameworks */ = {isa = PBXBuildFile; productRef = C69B456973D6C701FD7DE4E0 /* SoniqueUI */; };
 		50862CBC6539BA58F1B6C652 /* SoniqueDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C5D55CCF3FA5C2CEB3EB95D /* SoniqueDocument.swift */; };
 		5902288C9DE17DD00AC822DF /* SoniqueOnboarding.swift in Sources */ = {isa = PBXBuildFile; fileRef = D62C30397DA800DFA872FCA5 /* SoniqueOnboarding.swift */; };
+		7688CE3CDC7666C3FC0C3D0F /* DocumentSafetyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB629BC4658D2341DA16CB5C /* DocumentSafetyTests.swift */; };
 		773DF0E289FFBFEFCE3FF797 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = DE46BC31E3A4C01F92FD96C3 /* AppIcon.icon */; };
 		7AB75BCF923937A9D7CB67E6 /* NoirOnScreenTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96E6F8B700B4C0A149F89D7A /* NoirOnScreenTests.swift */; };
 		9F7D2357A2D6A0B355C99DF1 /* NoirMenuCrawlTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 624D861C20639FCACB697330 /* NoirMenuCrawlTests.swift */; };
@@ -59,6 +60,7 @@
 		96E6F8B700B4C0A149F89D7A /* NoirOnScreenTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoirOnScreenTests.swift; sourceTree = "<group>"; };
 		A5B0AE3B055496B0E6224485 /* NoirStressTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoirStressTests.swift; sourceTree = "<group>"; };
 		A7EB80361778FB649F9E5DBC /* SoniqueCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = SoniqueCore; path = Packages/SoniqueCore; sourceTree = SOURCE_ROOT; };
+		BB629BC4658D2341DA16CB5C /* DocumentSafetyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentSafetyTests.swift; sourceTree = "<group>"; };
 		C5C58B2D077F5EC9D1631C04 /* Sonique.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Sonique.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D3B5FA7FD6C0F0179C894272 /* SoniqueDSP */ = {isa = PBXFileReference; lastKnownFileType = folder; name = SoniqueDSP; path = Packages/SoniqueDSP; sourceTree = SOURCE_ROOT; };
 		D62C30397DA800DFA872FCA5 /* SoniqueOnboarding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoniqueOnboarding.swift; sourceTree = "<group>"; };
@@ -146,6 +148,7 @@
 		B62E97F07A1E8B6E1AB04BA0 /* AppTests */ = {
 			isa = PBXGroup;
 			children = (
+				BB629BC4658D2341DA16CB5C /* DocumentSafetyTests.swift */,
 				5C07B7D030555C4751595917 /* InfoPlistTests.swift */,
 				4732DBBF06C5810346BA5636 /* OnboardingAndScreenshotTests.swift */,
 			);
@@ -307,6 +310,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7688CE3CDC7666C3FC0C3D0F /* DocumentSafetyTests.swift in Sources */,
 				04ACCD56A9AC446B891971F4 /* InfoPlistTests.swift in Sources */,
 				E10312277E6583BB5D5F2A9A /* OnboardingAndScreenshotTests.swift in Sources */,
 			);

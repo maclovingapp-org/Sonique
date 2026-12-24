@@ -108,6 +108,8 @@ public struct SequenceReader: Sendable {
                 (out + written).update(repeating: 0, count: n)
             } else {
                 let b = try store.block(ref.id)
+                // A block file cut short on disk must not be read past its end.
+                guard ref.offset >= 0, ref.offset + ref.count <= b.count else { throw BlockStoreError.damagedBlock(ref.id) }
                 (out + written).update(from: b.samples + ref.offset + within, count: n)
             }
             written += n

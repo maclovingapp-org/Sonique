@@ -27,7 +27,7 @@ public enum SampleDataImport {
             let line = raw.trimmingCharacters(in: .whitespaces)
             if line.isEmpty || line.hasPrefix("#") || line.hasPrefix(";") { continue }
             let tokens = line.components(separatedBy: separators).filter { !$0.isEmpty }
-            let parsed = tokens.map { Float($0) }
+            let parsed = tokens.map { t in Float(t).flatMap { $0.isFinite ? $0 : nil } }
             if let bad = parsed.firstIndex(where: { $0 == nil }) {
                 if !sawData { continue } // header row
                 throw ParseError.notNumeric(line: index + 1, token: tokens[bad])
@@ -91,7 +91,7 @@ private final class EQCurveParser: NSObject, XMLParserDelegate {
         case "equalizationeffect": sawRoot = true
         case "curve": curves.append((attributes["name"] ?? "Untitled", []))
         case "point":
-            guard !curves.isEmpty, let f = attributes["f"].flatMap(Double.init), let d = attributes["d"].flatMap(Double.init) else { return }
+            guard !curves.isEmpty, let f = attributes["f"].flatMap(Double.init), let d = attributes["d"].flatMap(Double.init), f.isFinite, d.isFinite else { return }
             curves[curves.count - 1].points.append(CurvePoint(x: f, y: d))
         default: break
         }

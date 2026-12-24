@@ -1,6 +1,7 @@
 import CryptoKit
 import Foundation
 import SoniqueDSP
+import Synchronization
 
 /// A painted stroke of the Spectral Brush, stored non-destructively on the clip.
 public struct SpectralMaskStroke: Hashable, Codable, Sendable {
@@ -140,16 +141,7 @@ public struct Clip: Identifiable, Hashable, Codable, Sendable {
 
     /// Identity of the audio a render would produce (cache key). Stable across launches.
     public func renderKey(projectRate: Double) -> String {
-        struct KeyInput: Encodable {
-            let channels: [SampleSequence]
-            let stretch, speed, pitchCents, sampleRate, projectRate: Double
-            let mask: [SpectralMaskStroke]
-        }
-        let input = KeyInput(channels: channels, stretch: stretch, speed: speed, pitchCents: pitchCents, sampleRate: sampleRate, projectRate: projectRate, mask: spectralMask)
-        let enc = JSONEncoder()
-        enc.outputFormatting = .sortedKeys
-        let data = (try? enc.encode(input)) ?? Data()
-        return SHA256.hash(data: data).prefix(12).map { String(format: "%02x", $0) }.joined()
+        RenderKeyInput(channels: channels, stretch: stretch, speed: speed, pitchCents: pitchCents, sampleRate: sampleRate, projectRate: projectRate, mask: spectralMask).key
     }
 
     /// Whether the cache is current for playback.
@@ -177,5 +169,45 @@ public struct Clip: Identifiable, Hashable, Codable, Sendable {
         for c in channels { s.formUnion(c.blockIDs) }
         if let r = renderCache { for c in r.channels { s.formUnion(c.blockIDs) } }
         return s
+    }
+}
+
+/// Everything a clip's render depends on. The key is asked for on every timeline redraw and engine rebuild,
+/// and encoding an hour-long clip's block list takes milliseconds, so finished keys are remembered.
+private struct RenderKeyInput: Encodable, Hashable {
+    let channels: [SampleSequence]
+    let stretch, speed, pitchCents, sampleRate, projectRate: Double
+    let mask: [SpectralMaskStroke]
+
+    private static let known = Mutex<[RenderKeyInput: String]>([:])
+    private static let limit = 512
+
+    var key: String {
+        if let k = Self.known.withLock({ $0[self] }) { return k }
+        let enc = JSONEncoder()
+        enc.outputFormatting = .sortedKeys
+        let data = (try? enc.encode(self)) ?? Data()
+        let k = SHA256.hash(data: data).prefix(12).map { String(format: "%02x", $0) }.joined()
+        Self.known.withLock { all in
+            if all.count >= Self.limit { all.removeAll(keepingCapacity: true) }
+            all[self] = k
+        }
+        return k
+    }
+
+    /// A few distinguishing values: `==` settles the rest, and is instant for arrays that share storage.
+    func hash(into h: inout Hasher) {
+        h.combine(stretch)
+        h.combine(speed)
+        h.combine(pitchCents)
+        h.combine(sampleRate)
+        h.combine(projectRate)
+        h.combine(mask.count)
+        for c in channels {
+            h.combine(c.length)
+            h.combine(c.blocks.count)
+            h.combine(c.blocks.first)
+            h.combine(c.blocks.last)
+        }
     }
 }

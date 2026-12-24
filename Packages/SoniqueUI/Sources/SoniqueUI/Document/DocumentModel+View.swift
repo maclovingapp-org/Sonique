@@ -70,7 +70,11 @@ extension DocumentModel {
             message: "Your audio and edits stay as they are, but you will no longer be able to undo anything done so far.",
             action: "Clear History", destructive: true))
         guard ok else { return }
+        // Finished and running clip renders may exist only in the history being cleared. Forget them first:
+        // reusing one after its audio is deleted would leave the clip silent and the project unsaveable.
+        forgetClipRenders()
         let freed = store.discardUndoHistory(keeping: 0)
+        scheduleClipRenders()
         toast(String(format: "Undo history cleared · %.1f MB freed", Double(freed) / 1_048_576), style: .success)
     }
 

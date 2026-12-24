@@ -33,6 +33,15 @@ extension DocumentModel {
         }
     }
 
+    /// Drops remembered renders and cancels running ones (their results are discarded).
+    func forgetClipRenders() {
+        let b = renderBookkeeping
+        b.debounce?.cancel()
+        for t in b.tasks.values { t.cancel() }
+        b.tasks = [:]
+        b.cache = [:]
+    }
+
     private func startPendingRenders() {
         let b = renderBookkeeping
         let rate = project.sampleRate
@@ -60,9 +69,9 @@ extension DocumentModel {
                     try? ClipRenderer.render(clip, projectRate: rate, store: store)
                 }
                 let result = await withTaskCancellationHandler { await worker.value } onCancel: { worker.cancel() }
-                guard let self else { return }
+                guard let self, !Task.isCancelled else { return }
                 self.renderBookkeeping.tasks[key] = nil
-                guard let cache = result, !Task.isCancelled else { return }
+                guard let cache = result else { return }
                 self.renderBookkeeping.cache[key] = cache
                 self.applyRenderCache(cache)
             }

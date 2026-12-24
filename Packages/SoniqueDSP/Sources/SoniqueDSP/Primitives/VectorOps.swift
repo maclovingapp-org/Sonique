@@ -3,6 +3,31 @@ import Foundation
 
 /// Thin vDSP helpers used across effects, analyzers and the engine.
 public enum VectorOps {
+    /// Whether every sample is a number (no NaN, no infinity). Real-time safe.
+    @inline(__always) public static func isFinite(_ p: UnsafePointer<Float>, _ n: Int) -> Bool {
+        guard n > 0 else { return true }
+        // Any NaN or infinity makes the sum non-finite; only then (or on overflow) look sample by sample.
+        var sum: Float = 0
+        vDSP_sve(p, 1, &sum, vDSP_Length(n))
+        if sum.isFinite { return true }
+        var i = 0
+        while i < n {
+            if !p[i].isFinite { return false }
+            i += 1
+        }
+        return true
+    }
+
+    /// Replaces NaN and infinite samples with silence; other samples are untouched. Real-time safe.
+    @inline(__always) public static func silenceNonFinite(_ p: UnsafeMutablePointer<Float>, _ n: Int) {
+        if isFinite(p, n) { return }
+        var i = 0
+        while i < n {
+            if !p[i].isFinite { p[i] = 0 }
+            i += 1
+        }
+    }
+
     /// Maximum absolute sample.
     @inline(__always) public static func peak(_ p: UnsafePointer<Float>, _ n: Int) -> Float {
         guard n > 0 else { return 0 }

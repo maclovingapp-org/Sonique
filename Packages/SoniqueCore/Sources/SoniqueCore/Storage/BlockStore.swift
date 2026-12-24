@@ -6,12 +6,14 @@ import Synchronization
 public enum BlockStoreError: Error, LocalizedError {
     case missingBlock(BlockID)
     case mapFailed(BlockID)
+    case damagedBlock(BlockID)
     case writeFailed(String)
 
     public var errorDescription: String? {
         switch self {
         case let .missingBlock(id): "Audio data block \(id.hex.prefix(8))… is missing from the project."
         case let .mapFailed(id): "Could not read audio data block \(id.hex.prefix(8))…."
+        case let .damagedBlock(id): "Audio data block \(id.hex.prefix(8))… is damaged (shorter than it should be)."
         case let .writeFailed(msg): "Could not write audio data: \(msg)"
         }
     }
@@ -37,6 +39,8 @@ public final class BlockStore: @unchecked Sendable {
         var summaries: [BlockID: BlockSummary] = [:]
         var summaryOrder: [BlockID] = []
         var cacheLimit = 2048
+        /// Blocks a save is copying right now (count per block); garbage collection leaves them alone.
+        var exporting: [BlockID: Int] = [:]
     }
 
     /// - Parameter workingDirectory: directory that will contain `Blocks/`.
@@ -176,7 +180,8 @@ public final class BlockStore: @unchecked Sendable {
     public func summary(_ id: BlockID) throws -> BlockSummary {
         if let s = state.withLock({ $0.summaries[id] }) { return s }
         let summary: BlockSummary
-        if let url = fileURL(for: id, ext: "sum"), let d = try? Data(contentsOf: url, options: .mappedIfSafe), let s = BlockSummary.decode(d) {
+        if let url = fileURL(for: id, ext: "sum"), let d = try? Data(contentsOf: url, options: .mappedIfSafe), let s = BlockSummary.decode(d),
+           s.matches(sampleCount: sampleCount(of: id)) {
             summary = s
         } else {
             let b = try block(id)
@@ -196,6 +201,13 @@ public final class BlockStore: @unchecked Sendable {
         return summary
     }
 
+    /// Samples stored for a block, from its file size (-1 when the file is missing).
+    private func sampleCount(of id: BlockID) -> Int {
+        var st = stat()
+        guard let url = fileURL(for: id), stat(url.path, &st) == 0 else { return -1 }
+        return Int(st.st_size) / MemoryLayout<Float>.stride
+    }
+
     // MARK: Maintenance
 
     /// Blocks stored in the working directory.
@@ -213,7 +225,8 @@ public final class BlockStore: @unchecked Sendable {
     @discardableResult
     public func collectGarbage(reachable: Set<BlockID>) -> Int64 {
         var freed: Int64 = 0
-        for id in workingBlockIDs() where !reachable.contains(id) {
+        let exporting = state.withLock { Set($0.exporting.keys) }
+        for id in workingBlockIDs() where !reachable.contains(id) && !exporting.contains(id) {
             for ext in ["blk", "sum"] {
                 let u = workingDirectory.appending(path: BlockStore.relativePath(id, ext: ext))
                 if let size = try? u.resourceValues(forKeys: [.fileSizeKey]).fileSize { freed += Int64(size) }
@@ -239,6 +252,15 @@ public final class BlockStore: @unchecked Sendable {
     /// Clones (APFS copy-on-write) every block in `ids` into `<package>/Blocks`.
     public func export(_ ids: Set<BlockID>, toPackage package: URL) throws {
         let fm = FileManager.default
+        state.withLock { s in for id in ids { s.exporting[id, default: 0] += 1 } }
+        defer {
+            state.withLock { s in
+                for id in ids {
+                    let n = (s.exporting[id] ?? 1) - 1
+                    s.exporting[id] = n > 0 ? n : nil
+                }
+            }
+        }
         for id in ids {
             for ext in ["blk", "sum"] {
                 let rel = BlockStore.relativePath(id, ext: ext)

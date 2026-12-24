@@ -104,7 +104,16 @@ public final class ProjectStore {
         guard p != project else { return }
         let audioChanged = p.tracks != project.tracks || p.masterEffects != project.masterEffects
         project = p
-        history.amendCurrent(project: p, selection: selection)
+        if isPreviewing {
+            // A drag or import is showing an unrecorded state. Folding that into the history would make the
+            // gesture impossible to undo or cancel, so the recorded state gets just this change.
+            let entry = history.currentEntry
+            var recorded = entry.project
+            body(&recorded)
+            history.amendCurrent(project: recorded, selection: entry.selection)
+        } else {
+            history.amendCurrent(project: p, selection: selection)
+        }
         var change: ProjectChange = [.view]
         if audioChanged { change.insert(.audio) }
         if marksDocument { change.insert(.document) }

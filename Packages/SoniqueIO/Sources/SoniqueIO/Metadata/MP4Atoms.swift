@@ -38,7 +38,13 @@ struct MP4Atom {
     }
 
     /// Parses atoms from `data` (a container body).
-    static func parse(_ data: Data) -> [MP4Atom] {
+    static func parse(_ data: Data) -> [MP4Atom] { parse(data, depth: 0) }
+
+    /// Real files nest about 8 levels; a file built to nest thousands would exhaust the stack.
+    private static let maximumDepth = 32
+
+    private static func parse(_ data: Data, depth: Int) -> [MP4Atom] {
+        guard depth < maximumDepth else { return [] }
         var out: [MP4Atom] = []
         var r = ByteReader(data)
         while r.remaining >= 8 {
@@ -52,7 +58,7 @@ struct MP4Atom {
             } else if size == 0 {
                 size = UInt64(data.count - start)
             }
-            guard size >= UInt64(header), start + Int(size) <= data.count else { break }
+            guard size >= UInt64(header), size <= UInt64(data.count - start) else { break }
             r.seek(start)
             r.skip(header)
             let body = r.bytes(Int(size) - header)
@@ -65,9 +71,9 @@ struct MP4Atom {
                     inner = body.subdata(in: body.startIndex + 4..<body.endIndex)
                 }
                 if type == "tref" {
-                    out.append(MP4Atom(type, payload: Data(), children: parseLeaves(inner)))
+                    out.append(MP4Atom(type, payload: Data(), children: parseLeaves(inner, depth: depth + 1)))
                 } else {
-                    out.append(MP4Atom(type, payload: Data(prefix), children: parse(inner)))
+                    out.append(MP4Atom(type, payload: Data(prefix), children: parse(inner, depth: depth + 1)))
                 }
             } else {
                 out.append(MP4Atom(type, payload: body))
@@ -76,8 +82,8 @@ struct MP4Atom {
         return out
     }
 
-    private static func parseLeaves(_ data: Data) -> [MP4Atom] {
-        parse(data).map { MP4Atom($0.type, payload: $0.children.map { cs in cs.reduce(Data()) { $0 + $1.serialized() } } ?? $0.payload) }
+    private static func parseLeaves(_ data: Data, depth: Int) -> [MP4Atom] {
+        parse(data, depth: depth).map { MP4Atom($0.type, payload: $0.children.map { cs in cs.reduce(Data()) { $0 + $1.serialized() } } ?? $0.payload) }
     }
 }
 
@@ -112,6 +118,7 @@ enum MP4File {
             }
             guard size >= UInt64(header) else { break }
             out.append(MP4TopLevelAtom(type: type, offset: pos, headerSize: header, size: min(size, fileSize - pos)))
+            guard size <= fileSize - pos else { break }
             pos += size
         }
         return out
@@ -171,20 +178,24 @@ enum MP4SampleTable {
         var zr = ByteReader(stsz.payload, offset: 4)
         let fixed = Int(zr.u32be())
         let count = Int(zr.u32be())
-        guard count < 1_000_000 else { return [] }
+        guard count < 1_000_000, fixed != 0 || count <= zr.remaining / 4 else { return [] }
         let sizes = fixed != 0 ? [Int](repeating: fixed, count: count) : (0..<count).map { _ in Int(zr.u32be()) }
         var cr = ByteReader(stsc.payload, offset: 4)
-        let entries = (0..<Int(cr.u32be())).map { _ in (first: Int(cr.u32be()), perChunk: Int(cr.u32be()), sdi: cr.u32be()) }
+        let entryCount = min(Int(cr.u32be()), cr.remaining / 12)
+        let entries = (0..<entryCount).map { _ in (first: Int(cr.u32be()), perChunk: Int(cr.u32be()), sdi: cr.u32be()) }
         let offsets = chunkOffsets(stbl)
         var out: [(UInt64, Int)] = []
         var sample = 0
+        // Entries are in chunk order, so one pass over them serves every chunk.
+        var entry = -1
         for (ci, chunkOffset) in offsets.enumerated() {
-            let chunkNumber = ci + 1
-            let perChunk = entries.last { $0.first <= chunkNumber }?.perChunk ?? 0
+            guard sample < sizes.count else { break }
+            while entry + 1 < entries.count, entries[entry + 1].first <= ci + 1 { entry += 1 }
+            let perChunk = entry >= 0 ? entries[entry].perChunk : 0
             var pos = chunkOffset
-            for _ in 0..<perChunk where sample < sizes.count {
+            for _ in 0..<min(perChunk, sizes.count - sample) {
                 out.append((pos, sizes[sample]))
-                pos += UInt64(sizes[sample])
+                pos = pos.addingReportingOverflow(UInt64(sizes[sample])).partialValue
                 sample += 1
             }
         }

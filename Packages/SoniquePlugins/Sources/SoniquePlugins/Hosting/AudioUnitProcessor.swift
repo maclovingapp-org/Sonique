@@ -192,6 +192,7 @@ public final class AudioUnitProcessor: RealtimeProcessor, @unchecked Sendable {
 
     static func frames(_ seconds: TimeInterval, sampleRate: Double) -> Int {
         guard seconds.isFinite, seconds > 0 else { return 0 }
-        return Int((seconds * sampleRate).rounded())
+        // Delay lines are allocated from this: a plug-in reporting nonsense must not ask for gigabytes.
+        return Int((min(seconds, 60) * sampleRate).rounded())
     }
 }

@@ -89,7 +89,8 @@ struct SummaryCombiner {
         }
         let refLo = ref.offset, refHi = ref.offset + ref.count
         let lo = snapStart ? Self.snap(la, refLo, refHi) : la
-        let hi = snapEnd ? Self.snap(lb, refLo, refHi) : lb
+        // A block file cut short on disk holds less than its range says.
+        let hi = min(snapEnd ? Self.snap(lb, refLo, refHi) : lb, block.count)
         guard hi > lo else { return }
         let stride = BlockPyramid.baseStride
         guard hi - lo >= 2 * stride, let pyr = resolved.pyramid(ri, ref.id, block, store, pyramids) else {

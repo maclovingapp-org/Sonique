@@ -73,12 +73,13 @@ final class RecordingWriter: @unchecked Sendable {
     private var projectFramesSeen: Int64 = 0
     private var projectFramesExpected: Double = 0
     private var framesSinceFlush: Int64 = 0
-    private var failure: (any Error)?
 
     private struct Live {
         var sequences: [[SampleSequence]]
         var tails: [[[Float]]]
         var dropouts: [TimeRange] = []
+        /// The first error writing audio or its journal (disk full, disk removed, …).
+        var failure: String?
     }
 
     private let live: Mutex<Live>
@@ -271,8 +272,7 @@ final class RecordingWriter: @unchecked Sendable {
                 do {
                     try writers[ti][c].append(data)
                 } catch {
-                    failure = error
-                    RecordingWriter.log.error("Recording write failed: \(error.localizedDescription, privacy: .public)")
+                    fail(error)
                 }
                 live.withLock { $0.tails[ti][c].append(contentsOf: data) }
             }
@@ -282,12 +282,20 @@ final class RecordingWriter: @unchecked Sendable {
         if Double(framesSinceFlush) >= plan.flushInterval * plan.projectRate { commit() }
     }
 
+    private func fail(_ error: any Error) {
+        let first = live.withLock { l -> Bool in
+            defer { if l.failure == nil { l.failure = error.localizedDescription } }
+            return l.failure == nil
+        }
+        if first { RecordingWriter.log.error("Recording write failed: \(error.localizedDescription, privacy: .public)") }
+    }
+
     /// Writes pending samples as blocks, publishes the new sequences, updates the journal.
     private func commit() {
         framesSinceFlush = 0
         for row in writers {
             for w in row {
-                do { try w.flush() } catch { failure = error }
+                do { try w.flush() } catch { fail(error) }
             }
         }
         let sequences = writers.map { $0.map(\.sequence) }
@@ -306,7 +314,7 @@ final class RecordingWriter: @unchecked Sendable {
             try FileManager.default.createDirectory(at: journalURL.deletingLastPathComponent(), withIntermediateDirectories: true)
             try JSONEncoder().encode(journal).write(to: journalURL, options: .atomic)
         } catch {
-            RecordingWriter.log.error("Could not write recording journal: \(error.localizedDescription, privacy: .public)")
+            fail(error)
         }
     }
 
@@ -343,7 +351,7 @@ final class RecordingWriter: @unchecked Sendable {
     }
 
     /// The first error hit while writing blocks (disk full, …), if any.
-    var writeError: (any Error)? { failure }
+    var writeError: String? { live.withLock { $0.failure } }
 }
 
 /// Level gate for sound-activated recording (10 ms windows).

@@ -20,7 +20,10 @@ enum AssetReaderSource {
         let channels = Int(native.mChannelsPerFrame)
         let rate = native.mSampleRate
         let timeRange = try await track.load(.timeRange)
-        let expected = Int64((timeRange.duration.seconds * rate).rounded())
+        guard channels > 0, rate > 0 else { throw SoniqueIOError.corrupt("audio track without a format") }
+        // An indefinite duration is NaN.
+        let length = (timeRange.duration.seconds * rate).rounded()
+        let expected = length > 0 && length < 1e15 ? Int64(length) : 0
         let reader = try AVAssetReader(asset: asset)
         let settings: [String: Any] = [
             AVFormatIDKey: kAudioFormatLinearPCM,
@@ -47,9 +50,10 @@ enum AssetReaderSource {
                 reader.cancelReading()
                 throw CancellationError()
             }
-            let frames = CMSampleBufferGetNumSamples(buffer)
-            guard frames > 0, let block = CMSampleBufferGetDataBuffer(buffer) else { continue }
+            guard let block = CMSampleBufferGetDataBuffer(buffer) else { continue }
             let byteCount = CMBlockBufferGetDataLength(block)
+            let frames = min(CMSampleBufferGetNumSamples(buffer), byteCount / 4 / channels)
+            guard frames > 0 else { continue }
             if interleaved.count < byteCount / 4 { interleaved = [Float](repeating: 0, count: byteCount / 4) }
             let status = interleaved.withUnsafeMutableBytes { raw -> OSStatus in
                 guard let base = raw.baseAddress else { return -1 }

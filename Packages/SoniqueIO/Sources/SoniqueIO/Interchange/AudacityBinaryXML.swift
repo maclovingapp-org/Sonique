@@ -9,17 +9,17 @@ enum AudacityValue: Equatable {
 
     var double: Double? {
         switch self {
-        case let .double(d): d
+        case let .double(d): d.isFinite ? d : nil
         case let .int(i): Double(i)
         case let .bool(b): b ? 1 : 0
-        case let .string(s): Double(s)
+        case let .string(s): Double(s).flatMap { $0.isFinite ? $0 : nil }
         }
     }
 
     var int: Int64? {
         switch self {
         case let .int(i): i
-        case let .double(d): d.isFinite ? Int64(d) : nil
+        case let .double(d): Int64(exactly: d.rounded(.towardZero))
         case let .bool(b): b ? 1 : 0
         case let .string(s): Int64(s)
         }
@@ -60,7 +60,7 @@ enum AudacityBinaryXML {
         case charSize = 0, startTag, endTag, string, int, bool, long, longLong, sizeT, float, double, data, raw, push, pop, name
     }
 
-    enum DecodeError: Error, Equatable { case truncated, unknownName(UInt16), unknownField(UInt8), noRoot }
+    enum DecodeError: Error, Equatable { case truncated, unknownName(UInt16), unknownField(UInt8), noRoot, tooDeep }
 
     static func decode(dict: Data, doc: Data) throws -> AudacityElement {
         var r = ByteReader(dict + doc)
@@ -102,6 +102,8 @@ enum AudacityBinaryXML {
                 names[id] = text(len)
             case .startTag:
                 let e = AudacityElement(try lookup(r.u16le()))
+                // Audacity nests under 10 levels; freeing a tree thousands deep would exhaust the stack.
+                guard stack.count < 256 else { throw DecodeError.tooDeep }
                 if let parent = stack.last { parent.children.append(e) } else if root == nil { root = e }
                 stack.append(e)
             case .endTag:

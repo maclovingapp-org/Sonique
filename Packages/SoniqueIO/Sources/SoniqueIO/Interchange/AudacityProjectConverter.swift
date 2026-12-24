@@ -37,6 +37,7 @@ struct AudacityProjectConverter {
             }
         }
         if let left = pendingLeft { project.tracks.append(try audioTrack([left], index: project.tracks.count)) }
+        try project.validate()
         return project
     }
 
@@ -73,6 +74,7 @@ struct AudacityProjectConverter {
         track.isMuted = first.bool("mute")
         track.isSoloed = first.bool("solo")
         let rate = first.double("rate") ?? 44_100
+        guard rate >= 1, rate <= 10_000_000 else { throw SoniqueIOError.corrupt("invalid sample rate") }
         let clipLists = channels.map { $0.all("waveclip") }
         let clipCount = clipLists.map(\.count).min() ?? 0
         for i in 0..<clipCount {
@@ -101,8 +103,8 @@ struct AudacityProjectConverter {
         c.stretch = stretch
         c.pitchCents = e.double("centShift") ?? 0
         let secondsPerSample = c.timelineSecondsPerSample
-        c.trimStart = min(length, Int64((trimLeft / secondsPerSample).rounded()))
-        c.trimEnd = min(length - c.trimStart, Int64((trimRight / secondsPerSample).rounded()))
+        c.trimStart = Int64(min(Double(length), (trimLeft / secondsPerSample).rounded()))
+        c.trimEnd = Int64(min(Double(length - c.trimStart), (trimRight / secondsPerSample).rounded()))
         c.start = offset + Double(c.trimStart) * secondsPerSample
         if let env = e.first("envelope") {
             let points = env.all("controlpoint").compactMap { p -> EnvelopePoint? in
@@ -120,13 +122,17 @@ struct AudacityProjectConverter {
         let total = seq.int("numsamples") ?? 0
         let blocks = seq.all("waveblock")
         for (i, b) in blocks.enumerated() {
+            try Task.checkCancellation()
             let start = b.int("start") ?? 0
             let nextStart = i + 1 < blocks.count ? (blocks[i + 1].int("start") ?? total) : total
-            let expected = Int(max(0, nextStart - start))
+            let expected = Int(max(0, nextStart.subtractingReportingOverflow(start).partialValue))
             let id = b.int("blockid") ?? 0
             if id <= 0 {
                 // Negative IDs are silent blocks whose length is the magnitude of the ID.
-                try appendSilence(writer, id < 0 ? Int(-id) : expected)
+                let silent = id < 0 ? id.magnitude : UInt64(expected)
+                // One block holds under a million samples in Audacity; allow plenty more, but not a file's worth of garbage.
+                guard silent <= UInt64(Int32.max) else { throw SoniqueIOError.corrupt("impossible silent block") }
+                try appendSilence(writer, Int(silent))
                 continue
             }
             var samples = try db.samples(block: id)

@@ -72,8 +72,20 @@ extension DocumentModel {
     func importAudioFile(_ url: URL, at time: Double, trackID: TrackID?, titlePrefix: String = "Importing ", adoptMetadata: Bool = false) async -> ImportOutcome {
         let access = url.startAccessingSecurityScopedResource()
         defer { if access { url.stopAccessingSecurityScopedResource() } }
+        // The progress capsule is up before the file is opened, so nothing else can start meanwhile, and the
+        // headers are read off the main thread: a slow or sleeping disk must not freeze the window.
+        let hud = ProgressHUDState(title: titlePrefix + url.lastPathComponent, fraction: 0)
+        self.hud = hud
+        defer { if self.hud?.id == hud.id { self.hud = nil } }
+        hud.cancel = { [weak self] in MainActor.assumeIsolated { self?.importBatchCancelled = true } }
         let info: AudioFileInfo
-        do { info = try AudioImport.probe(url) } catch { present(error); return .failed }
+        do {
+            info = try await Task.detached(priority: .userInitiated) { try AudioImport.probe(url) }.value
+        } catch { present(error); return .failed }
+        if importBatchCancelled || Task.isCancelled {
+            toast("Import canceled.")
+            return .cancelled
+        }
         let targetRate: Double? = settings.prefs.quality.keepNativeRateOnImport ? nil : project.sampleRate
         let name = url.deletingPathExtension().lastPathComponent
         // Create (or reuse) the destination track now so the waveform can grow live. An empty, unlocked
@@ -102,9 +114,6 @@ extension DocumentModel {
         let clipID = UUID()
         let isNewTrack = resolvedTrackID == nil
         let store = store.blocks
-        let hud = ProgressHUDState(title: titlePrefix + url.lastPathComponent, fraction: 0)
-        self.hud = hud
-        defer { if self.hud?.id == hud.id { self.hud = nil } }
         let live = LiveImportState()
         let task = Task.detached(priority: .userInitiated) {
             try await AudioImport.importAudio(from: url, store: store, targetSampleRate: targetRate) { p in

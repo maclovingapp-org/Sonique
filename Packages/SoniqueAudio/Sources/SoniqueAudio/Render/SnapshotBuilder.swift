@@ -30,6 +30,8 @@ final class RenderSnapshot: @unchecked Sendable {
     let masterRuntime: TrackRuntime
     let sampleRate: Double
     let timeTrack: Envelope?
+    /// The first block that could not be read (missing or damaged); its audio plays as silence.
+    var unreadableBlock: BlockID?
 
     init(arena: SnapshotArena, rt: UnsafeMutablePointer<SnapshotRT>, blocks: [SampleBlock], retained: [AnyObject], trackIDs: [TrackID], trackRuntimes: [TrackID: TrackRuntime], masterRuntime: TrackRuntime, sampleRate: Double, timeTrack: Envelope?) {
         self.arena = arena
@@ -182,6 +184,7 @@ final class SnapshotBuilder {
             arena: arena, rt: rt, blocks: ctx.blocks, retained: ctx.retained,
             trackIDs: tracks.map(\.id), trackRuntimes: newTrackPool, masterRuntime: masterRuntime,
             sampleRate: sr, timeTrack: hasTimeTrack ? timeTrack : nil)
+        snapshot.unreadableBlock = ctx.unreadableBlock
         rt.pointee.projectEnd += Int64(snapshot.effectTailFrames)
         return snapshot
     }
@@ -278,6 +281,7 @@ private struct BuildContext {
     var blockIndex: [BlockID: Int32] = [:]
     var blockMap: [BlockID: SampleBlock] = [:]
     var retained: [AnyObject] = []
+    var unreadableBlock: BlockID?
     private static let log = Logger(subsystem: "com.macloving.sonique", category: "SnapshotBuilder")
 
     init(arena: SnapshotArena, store: BlockStore, sampleRate: Double, maxFrames: Int, previousBlocks: [BlockID: SampleBlock]) {
@@ -319,13 +323,17 @@ private struct BuildContext {
             (starts + i).initialize(to: pos)
             var pointer: UnsafePointer<Float>?
             var index: Int32 = -1
-            if !ref.id.isSilence, let (b, bi) = block(ref.id), ref.offset >= 0, ref.offset + ref.count <= b.count {
-                pointer = b.samples + ref.offset
-                index = bi
+            if !ref.id.isSilence {
+                if let (b, bi) = block(ref.id), ref.offset >= 0, ref.offset + ref.count <= b.count {
+                    pointer = b.samples + ref.offset
+                    index = bi
+                } else if unreadableBlock == nil {
+                    unreadableBlock = ref.id
+                }
             }
             (samples + i).initialize(to: pointer)
             (indices + i).initialize(to: index)
-            (offsets + i).initialize(to: Int32(ref.offset))
+            (offsets + i).initialize(to: Int32(clamping: ref.offset))
             pos += Int64(ref.count)
         }
         (starts + n).initialize(to: pos)

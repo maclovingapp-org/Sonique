@@ -14,7 +14,15 @@ public struct BlockID: Hashable, Codable, Sendable, Comparable, CustomStringConv
     /// First two characters, used as the shard directory name.
     public var shard: String { String(hex.prefix(2)) }
 
-    public init(from decoder: any Decoder) throws { hex = try decoder.singleValueContainer().decode(String.self) }
+    /// The ID becomes a file name, so anything but 32 lowercase hex digits (say, "../…") is refused.
+    public init(from decoder: any Decoder) throws {
+        let c = try decoder.singleValueContainer()
+        let s = try c.decode(String.self)
+        guard s.utf8.count == 32, s.utf8.allSatisfy({ (0x30...0x39).contains($0) || (0x61...0x66).contains($0) }) else {
+            throw DecodingError.dataCorruptedError(in: c, debugDescription: "Invalid audio block ID.")
+        }
+        hex = s
+    }
     public func encode(to encoder: any Encoder) throws {
         var c = encoder.singleValueContainer()
         try c.encode(hex)
@@ -41,6 +49,10 @@ public struct BlockRef: Hashable, Codable, Sendable {
         id = try c.decode(BlockID.self)
         offset = try c.decode(Int.self)
         count = try c.decode(Int.self)
+        // Blocks are read through raw pointers: a range must be possible before it is trusted.
+        guard offset >= 0, count >= 0, offset <= SampleSequence.maximumLength, count <= SampleSequence.maximumLength else {
+            throw DecodingError.dataCorruptedError(in: c, debugDescription: "Invalid audio block range.")
+        }
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -59,6 +71,24 @@ public struct SampleSequence: Hashable, Codable, Sendable {
     public init(blocks: [BlockRef] = []) {
         self.blocks = blocks
         length = blocks.reduce(0) { $0 + Int64($1.count) }
+    }
+
+    /// Longest sequence a file may describe (centuries of audio; keeps sample arithmetic far from overflow).
+    static let maximumLength = 1 << 50
+
+    private enum CodingKeys: String, CodingKey { case blocks, length }
+
+    /// The length is recomputed from the blocks, never taken from the file.
+    public init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        blocks = try c.decode([BlockRef].self, forKey: .blocks)
+        length = 0
+        for r in blocks {
+            length += Int64(r.count)
+            guard length <= Int64(Self.maximumLength) else {
+                throw DecodingError.dataCorruptedError(forKey: .blocks, in: c, debugDescription: "The audio is impossibly long.")
+            }
+        }
     }
 
     public static let empty = SampleSequence()

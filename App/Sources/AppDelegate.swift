@@ -1,6 +1,7 @@
 import AppKit
 import MaclovingKit
 import MaclovingOnboarding
+import SoniqueAudio
 import SoniqueCore
 import SoniqueUI
 
@@ -36,6 +37,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppHost {
     func applicationDidFinishLaunching(_ notification: Notification) {
         guard !Self.isHostingTests else { return }
         macloving = Macloving(appSlug: "sonique")
+        removeLeftoverFiles()
         let settings = AppSettings.shared
         let skip = settings.prefs.onboardingCompleted || ProcessInfo.processInfo.arguments.contains("-SkipOnboarding")
         if skip || !MaclovingOnboarding.showIfNeeded(pages: SoniqueOnboarding.pages, onFinish: { [weak self] _ in self?.onboardingFinished() }) {
@@ -146,6 +148,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppHost {
                 }
             }
             do { try found.resolve() } catch { NSApp.presentError(error) }
+        }
+    }
+
+    /// Quitting with a project open, or a crash, leaves its working audio behind; it can be gigabytes. Projects
+    /// keep their own copy, and recordings that can still be recovered are left alone.
+    private func removeLeftoverFiles() {
+        guard let id = Bundle.main.bundleIdentifier, NSRunningApplication.runningApplications(withBundleIdentifier: id).count <= 1,
+              let launch = NSRunningApplication.current.launchDate else { return }
+        let working = SoniqueDocument.makeWorkingDirectory().deletingLastPathComponent()
+        Task.detached(priority: .utility) {
+            LeftoverFiles.remove(workingBase: working, temporary: FileManager.default.temporaryDirectory, before: launch)
         }
     }
 

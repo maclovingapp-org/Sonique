@@ -115,9 +115,12 @@ public enum ProjectPackage {
         let dec = decoder()
         let manifest = try? dec.decode(ProjectManifest.self, from: Data(contentsOf: url.appending(path: "manifest.json")))
         if let m = manifest, m.formatVersion > Project.currentFormatVersion { throw ProjectPackageError.unsupportedVersion(m.formatVersion) }
-        let project: Project
+        var project: Project
         do {
             project = try dec.decode(Project.self, from: Data(contentsOf: projectURL))
+            try project.validate()
+        } catch let e as ProjectPackageError {
+            throw e
         } catch {
             throw ProjectPackageError.corrupt(error.localizedDescription)
         }
@@ -125,8 +128,9 @@ public enum ProjectPackage {
         if let d = try? Data(contentsOf: url.appending(path: "Undo/history.lzfse")),
            let raw = try? (d as NSData).decompressed(using: .lzfse) as Data {
             history = try? JSONDecoder().decode(UndoHistory.self, from: raw)
-            if let h = history, h.currentEntry.project.tracks != project.tracks { history = nil }
+            if let h = history, h.currentEntry.project.tracks != project.tracks || !h.entries.allSatisfy({ (try? $0.project.validate()) != nil }) { history = nil }
         }
+        if !project.viewState.isUsable { project.viewState = ProjectViewState() }
         return Loaded(project: project, history: history, manifest: manifest)
     }
 

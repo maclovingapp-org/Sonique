@@ -120,9 +120,9 @@ public struct BiquadState: Sendable {
             b = c.b2 * x - c.a2 * y
             buffer[i] = Float(y)
         }
-        // Flush denormals.
-        z1 = abs(a) < 1e-25 ? 0 : a
-        z2 = abs(b) < 1e-25 ? 0 : b
+        // Flush denormals, and start over after a NaN or infinity instead of passing it on forever.
+        z1 = abs(a) < 1e-25 || !a.isFinite ? 0 : a
+        z2 = abs(b) < 1e-25 || !b.isFinite ? 0 : b
     }
 }
 

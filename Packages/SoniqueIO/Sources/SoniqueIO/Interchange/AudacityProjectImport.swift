@@ -59,6 +59,8 @@ final class AudacityDatabase {
             sqlite3_close(db)
             throw AudacityProjectImport.ImportError.database(String(cString: sqlite3_errstr(status)))
         }
+        // The file is someone else's: its schema may not call functions with side effects.
+        sqlite3_exec(db, "PRAGMA trusted_schema = OFF;", nil, nil, nil)
     }
 
     deinit {

@@ -25,7 +25,8 @@ final class ImportSink {
     init(store: BlockStore, channels: Int, sourceRate: Double, targetRate: Double?, expectedFrames: Int64,
          highQuality: Bool = true, cancel: CancellationFlag? = nil, progress: (@Sendable (ImportProgress) -> Void)? = nil) throws {
         guard channels > 0 else { throw SoniqueIOError.corrupt("no audio channels") }
-        guard sourceRate > 0 else { throw SoniqueIOError.corrupt("invalid sample rate") }
+        // Below 100 Hz or above 10 MHz the header is wrong, and converting would make a file hundreds of times larger.
+        guard (100...10_000_000).contains(sourceRate) else { throw SoniqueIOError.corrupt("invalid sample rate") }
         self.store = store
         channelCount = min(channels, ImportSink.maxChannels)
         self.sourceRate = sourceRate
@@ -60,6 +61,17 @@ final class ImportSink {
     }
 
     private func write(_ buffers: [UnsafeBufferPointer<Float>], frames: Int) throws {
+        // Float files can hold NaN or infinity. One such sample would silence filters and spoil levels
+        // downstream, so it becomes silence here. The sum finds them cheaply; clean audio is never copied.
+        if buffers.contains(where: { !VectorOps.isFinite($0.base, frames) }) {
+            let clean = buffers.map { b in b[0..<frames].map { $0.isFinite ? $0 : 0 } }
+            try withPointers(clean) { try commit($0.map { UnsafeBufferPointer(start: $0, count: frames) }, frames: frames) }
+        } else {
+            try commit(buffers, frames: frames)
+        }
+    }
+
+    private func commit(_ buffers: [UnsafeBufferPointer<Float>], frames: Int) throws {
         if writers.count == 1 {
             try writers[0].append(UnsafeBufferPointer(rebasing: buffers[0][0..<frames]))
             return

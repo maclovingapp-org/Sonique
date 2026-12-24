@@ -147,6 +147,37 @@ import Testing
 
     // MARK: C-01, C-02, A-06
 
+    /// A render remembered from before the history was cleared points at deleted audio. Using it again made the
+    /// clip silent and every later save fail.
+    @Test func stretchingAgainAfterClearingHistoryStillHasItsAudio() async throws {
+        let d = try Self.twoTracks()
+        func stretch(_ ratio: Double) async throws {
+            d.edit("Stretch") { p, _ in p.tracks[1].clips[0].stretch = ratio }
+            d.scheduleClipRenders()
+            let deadline = ContinuousClock.now + .seconds(20)
+            while ratio != 1, !d.project.tracks[1].clips[0].hasValidCache(projectRate: d.project.sampleRate), ContinuousClock.now < deadline {
+                try await Task.sleep(for: .milliseconds(20))
+            }
+        }
+        try await stretch(1.5)
+        #expect(d.project.tracks[1].clips[0].hasValidCache(projectRate: d.project.sampleRate))
+        // Make the stretched state reachable from nowhere, then clear the history.
+        d.edit("Drop") { p, _ in
+            p.tracks[1].clips[0].stretch = 1
+            p.tracks[1].clips[0].renderCache = nil
+        }
+        d.confirm = { _ in true }
+        d.clearUndoHistory()
+        try await stretch(1.5)
+        let clip = d.project.tracks[1].clips[0]
+        let cache = try #require(clip.renderCache)
+        #expect(clip.hasValidCache(projectRate: d.project.sampleRate))
+        #expect(cache.channels.flatMap(\.blockIDs).allSatisfy { d.store.blocks.contains($0) })
+        let url = FileManager.default.temporaryDirectory.appending(path: "saved-\(UUID())")
+        defer { try? FileManager.default.removeItem(at: url) }
+        try d.store.blocks.export(d.project.blockIDs, toPackage: url)
+    }
+
     @Test func clearUndoHistoryAsksFirst() throws {
         let d = try Self.twoTracks()
         #expect(d.store.canUndo)

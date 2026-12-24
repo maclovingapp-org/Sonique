@@ -72,6 +72,8 @@ public enum EngineNotice: Sendable, Hashable {
     case inputDeviceLost(name: String, fallback: String?, whileRecording: Bool)
     /// Input was lost for a moment while recording (see the "Recording dropouts" labels).
     case recordingDropout(at: Double)
+    /// Recorded audio can't be written (the disk is full or gone); audio from here on may be lost.
+    case recordingWriteFailed(String)
     case deviceError(String)
 }
 

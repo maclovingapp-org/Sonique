@@ -36,6 +36,8 @@ enum RIFFMetadata {
             }
             if id == "data", size == 0xFFFF_FFFF, let real = ds64DataSize { size = real }
             out.append(ChunkLocation(id: id, offset: pos + 8, size: size))
+            // The size comes from the file (64 bits wide in RF64): stop rather than add past the end.
+            guard size <= fileSize - pos - 8 else { break }
             pos += 8 + size + (size & 1)
         }
         return out

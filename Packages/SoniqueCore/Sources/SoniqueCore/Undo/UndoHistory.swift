@@ -29,6 +29,18 @@ public struct UndoHistory: Codable, Sendable, Hashable {
         current = 0
     }
 
+    private enum CodingKeys: String, CodingKey { case entries, current }
+
+    /// A damaged history (no entries, or a current state outside them) fails to decode, so the project opens without it.
+    public init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        entries = try c.decode([UndoEntry].self, forKey: .entries)
+        current = try c.decode(Int.self, forKey: .current)
+        guard entries.indices.contains(current) else {
+            throw DecodingError.dataCorruptedError(forKey: .current, in: c, debugDescription: "The undo history is damaged.")
+        }
+    }
+
     public var canUndo: Bool { current > 0 }
     public var canRedo: Bool { current < entries.count - 1 }
     public var undoName: String? { canUndo ? entries[current].name : nil }

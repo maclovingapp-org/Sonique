@@ -59,9 +59,10 @@ enum MP4Reader {
             let durations = MP4SampleTable.durations(stbl)
             var t: Int64 = 0
             var out: [ChapterMark] = []
-            for (i, loc) in locations.enumerated() {
+            // A chapter title is a short text sample; more or longer ones mean a damaged table.
+            for (i, loc) in locations.prefix(10_000).enumerated() {
                 let d = i < durations.count ? durations[i] : 0
-                let sample = MP4File.readBytes(url, offset: loc.offset, count: loc.size)
+                let sample = MP4File.readBytes(url, offset: loc.offset, count: min(loc.size, 65_537))
                 let start = Double(t) / Double(timescale)
                 out.append(ChapterMark(start: start, end: start + Double(d) / Double(timescale), title: textSample(sample)))
                 t += d
@@ -157,7 +158,7 @@ enum MP4Reader {
         let lossless = ["alac", "lpcm", "sowt", "twos", "fLaC", "in24", "in32", "fl32", "fl64"].contains(codec)
         return AudioFileInfo(url: url, formatName: url.pathExtension.lowercased() == "mov" ? "QuickTime Movie" : "MPEG-4",
                              codecName: names[codec] ?? codec, sampleRate: sampleRate, channelCount: max(channels, 1),
-                             frameCount: Int64((seconds * sampleRate).rounded()), bitDepth: lossless ? bits : nil,
+                             frameCount: Int64(min((seconds * sampleRate).rounded(), 1e15)), bitDepth: lossless ? bits : nil,
                              isLossless: lossless, hasVideo: hasVideo, metadata: metadata(moov),
                              chapters: chapters(moov, url: url, duration: seconds))
     }

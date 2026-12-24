@@ -84,6 +84,8 @@ final class TimelineMixer: @unchecked Sendable {
         track.zero(frames: n, channels: ch)
         if clipsOn { mixClips(t, sampleRate: sampleRate, start: start, frames: n) }
         if monitorOn { addMonitor(t, feed: ctx.monitor, frames: n) }
+        // Older projects can hold NaN samples from float files; they must not reach the effects or the output.
+        for c in RTRange(0, ch) { VectorOps.silenceNonFinite(track[c], n) }
         runChain(t.effects, t.effectCount, io: UnsafePointer(track.pointers), channels: ch, frames: n)
         if t.compensationDelay > 0, let line = t.compensation {
             line.process(UnsafePointer(track.pointers), channelCount: ch, frames: n, delay: t.compensationDelay)
@@ -193,6 +195,8 @@ final class TimelineMixer: @unchecked Sendable {
                 }
             }
             slot.processor.process(io, channelCount: channels, frameCount: n)
+            // A plug-in that puts out NaN must not silence everything after it until the project is reopened.
+            for c in RTRange(0, channels) { VectorOps.silenceNonFinite(io[c], n) }
             if wet < 1 {
                 for c in RTRange(0, channels) { MixKernels.wetDry(io[c], dry[c], wet: wet, n) }
             }

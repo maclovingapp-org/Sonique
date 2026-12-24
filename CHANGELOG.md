@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.1.1 — 2026-12-24
+
+- Fixed several ways a project could lose audio or an undo step, for example after renaming it or saving during an import.
+- Recording warns you if the disk stops accepting audio, and an export stops with a message instead of leaving silent gaps.
+- Damaged audio and project files can no longer crash or freeze Sonique.
+- Scrolling long, stretched clips is much smoother.
+
 ## 3.1.0 — 2026-12-23
 
 - A metronome button beside the playback controls. Click it to turn the click on or off.
